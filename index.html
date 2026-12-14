@@ -1,373 +1,279 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hazem Hossam Ebeid | Data Analyst</title>
-  <style>
-    :root {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --surface-hover: #18233d;
-      --border: #24324d;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      padding: 2rem 1rem;
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    /* Header */
-    header {
-      padding: 3rem 0 2.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
-      margin-bottom: 0.85rem;
-    }
-
-    header h1 {
-      font-size: 2.4rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    header .role {
-      color: var(--accent);
-      font-size: 1.2rem;
-      font-weight: 500;
-      margin-top: 0.25rem;
-    }
-
-    header p {
-      color: var(--muted);
-      max-width: 720px;
-      margin-top: 1rem;
-      font-size: 1.02rem;
-    }
-
-    .social-links {
-      display: flex;
-      gap: 0.85rem;
-      margin-top: 1.75rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      text-decoration: none;
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 0.6rem 1.15rem;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: all 0.2s ease;
-    }
-
-    .btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--surface-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #0b1120;
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-
-    .btn-primary:hover {
-      background: #7dd3fc;
-      color: #0b1120;
-    }
-
-    /* Sections */
-    section {
-      margin-top: 3rem;
-    }
-
-    h2 {
-      font-size: 1.4rem;
-      margin-bottom: 1.35rem;
-      color: var(--text);
-    }
-
-    /* Skills */
-    .skills-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-    }
-
-    .skill-tag {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 0.45rem 0.95rem;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      color: var(--text);
-    }
-
-    /* Projects */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.75rem;
-    }
-
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.75rem;
-      transition: border-color 0.2s ease;
-    }
-
-    .project-card:hover {
-      border-color: var(--accent);
-    }
-
-    .project-card h3 {
-      font-size: 1.24rem;
-      color: var(--text);
-      margin-bottom: 0.65rem;
-    }
-
-    .tools-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 1.1rem;
-    }
-
-    .tool-pill {
-      font-size: 0.78rem;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 0.22rem 0.65rem;
-      border-radius: 6px;
-      font-weight: 500;
-    }
-
-    .project-preview {
-      margin: 1rem 0 1.25rem;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #0f172a;
-    }
-
-    .project-preview img {
-      width: 100%;
-      max-height: 360px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .project-card ul {
-      padding-left: 1.2rem;
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    .project-card li {
-      margin-bottom: 0.45rem;
-    }
-
-    .project-card li strong {
-      color: var(--text);
-    }
-
-    .project-links {
-      margin-top: 1.35rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    .project-links a {
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .project-links a:hover {
-      text-decoration: underline;
-    }
-
-    /* Footer */
-    footer {
-      margin-top: 4rem;
-      padding: 2rem 0 1rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hazem Hossam Ebeid | Junior Data Analyst Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --border: #334155;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        header {
+            padding: 80px 0 60px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+        header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        header h2 {
+            font-size: 1.3rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        header p {
+            max-width: 680px;
+            margin: 0 auto 30px;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.2s ease;
+        }
+        .btn-primary {
+            background-color: var(--accent);
+            color: #0f172a;
+        }
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            color: #fff;
+        }
+        .btn-outline {
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+        }
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        section {
+            padding: 60px 0;
+        }
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 32px;
+            border-left: 4px solid var(--accent);
+            padding-left: 14px;
+        }
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .skill-tag {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+        .project-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+        .project-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #0f172a;
+            background-color: var(--accent);
+            padding: 3px 10px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            width: fit-content;
+        }
+        .project-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+        .project-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+        .tech-stack span {
+            background-color: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .project-links {
+            display: flex;
+            gap: 12px;
+        }
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
+
     <header>
-      <span class="badge">Open to Junior Data Analyst & BI Roles</span>
-      <h1>Hazem Hossam Ebeid</h1>
-      <div class="role">Junior Data Analyst</div>
-      <p>
-        Computer Science graduate (Information Systems major) specializing in data cleaning, exploratory data analysis, SQL querying, Python (Pandas), and interactive Power BI dashboards to support data-driven business decisions.
-      </p>
-      <div class="social-links">
-        <a href="https://github.com/Hazem-Hossam" target="_blank" class="btn btn-primary">
-          GitHub (@Hazem-Hossam)
-        </a>
-        <a href="https://www.linkedin.com/in/Hazem-Hossam-da" target="_blank" class="btn">
-          LinkedIn Profile
-        </a>
-        <a href="mailto:hazemebid6@gmail.com" class="btn">
-          Email Me
-        </a>
-      </div>
+        <div class="container">
+            <h1>Hazem Hossam Ebeid</h1>
+            <h2>Junior Data Analyst | Computer Science (Information Systems)</h2>
+            <p>
+                Computer Science graduate majoring in Information Systems from October 6 University. 
+                Passionate about transforming raw datasets into actionable business insights using Excel, SQL, Python, and Power BI.
+            </p>
+            <div class="social-links">
+                <a href="https://github.com/Hazem-Hossam" target="_blank" class="btn btn-primary">GitHub Profile</a>
+                <a href="https://www.linkedin.com/in/hazem--hossam" target="_blank" class="btn btn-outline">LinkedIn</a>
+            </div>
+        </div>
     </header>
 
-    <section>
-      <h2>Technical Skills</h2>
-      <div class="skills-grid">
-        <span class="skill-tag">Microsoft Excel (Pivot Tables, Power Query, XLOOKUP)</span>
-        <span class="skill-tag">SQL (Joins, CTEs, Aggregations)</span>
-        <span class="skill-tag">Python (Pandas, NumPy, Matplotlib)</span>
-        <span class="skill-tag">Power BI (DAX, Data Modeling, Dashboards)</span>
-        <span class="skill-tag">Data Cleaning & EDA</span>
-        <span class="skill-tag">Git & GitHub</span>
-      </div>
+    <section class="container">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+            <span class="skill-tag">Microsoft Excel (Pivot Tables, Power Query, Dashboards)</span>
+            <span class="skill-tag">SQL (Data Querying &amp; Aggregation)</span>
+            <span class="skill-tag">Python (Pandas, NumPy, Data Cleaning)</span>
+            <span class="skill-tag">Power BI (DAX, Data Modeling)</span>
+            <span class="skill-tag">Git &amp; GitHub</span>
+        </div>
     </section>
 
-    <section>
-      <h2>Featured Data Analysis Projects</h2>
-      <div class="projects-grid">
+    <section class="container">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-grid">
 
-        <!-- Project 1 -->
-        <div class="project-card">
-          <h3>1. End-to-End E-Commerce Sales & Performance Analysis</h3>
-          <div class="tools-list">
-            <span class="tool-pill">Python (Pandas)</span>
-            <span class="tool-pill">SQL</span>
-            <span class="tool-pill">Power BI</span>
-          </div>
-          <div class="project-preview">
-            <img src="ecommerce-dashboard.png" alt="E-Commerce Power BI Dashboard Preview" onerror="this.parentElement.style.display='none'" />
-          </div>
-          <ul>
-            <li><strong>Business Problem:</strong> Identify revenue drivers, underperforming product categories, and regional sales trends across transactional data.</li>
-            <li><strong>Methodology:</strong> Cleaned and standardized raw sales data using Python (Pandas), wrote analytical SQL queries to segment customer behavior, and built a multi-page interactive Power BI dashboard.</li>
-            <li><strong>Key Impact:</strong> Surfaced top-margin categories, seasonal revenue peaks, and actionable recommendations to improve conversion and retention.</li>
-          </ul>
-          <div class="project-links">
-            <a href="https://github.com/Hazem-Hossam/ecommerce-sales-analysis" target="_blank">View Repository on GitHub →</a>
-          </div>
+            <!-- New Featured Project: Sales Revenue Performance -->
+            <div class="project-card">
+                <div>
+                    <span class="project-badge">Featured Dashboard</span>
+                    <h3>Sales Revenue Performance Analysis</h3>
+                    <p>
+                        Interactive Excel dashboard analyzing monthly revenue trends, product category performance, 
+                        regional sales distribution, and key business KPIs to support data-driven decision-making.
+                    </p>
+                    <div class="tech-stack">
+                        <span>Microsoft Excel</span>
+                        <span>Pivot Tables</span>
+                        <span>KPI Reporting</span>
+                        <span>Data Visualization</span>
+                    </div>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Hazem-Hossam/hazem-hossam-sales-revenue-performance" target="_blank" class="btn btn-primary">View on GitHub</a>
+                </div>
+            </div>
+
+            <!-- Sample Project 2: SQL & Power BI -->
+            <div class="project-card">
+                <div>
+                    <h3>Retail Sales &amp; Customer Insights</h3>
+                    <p>
+                        End-to-end exploratory data analysis querying transactional retail records in SQL and building 
+                        an interactive Power BI executive report tracking customer retention and profit margins.
+                    </p>
+                    <div class="tech-stack">
+                        <span>SQL</span>
+                        <span>Power BI</span>
+                        <span>DAX</span>
+                    </div>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Hazem-Hossam" target="_blank" class="btn btn-outline">View Repository</a>
+                </div>
+            </div>
+
+            <!-- Sample Project 3: Python Data Cleaning -->
+            <div class="project-card">
+                <div>
+                    <h3>Exploratory Data Analysis &amp; Cleaning</h3>
+                    <p>
+                        Automated data cleaning, missing-value imputation, and statistical trend analysis on real-world 
+                        datasets using Python (Pandas) to prepare clean, structured data for reporting.
+                    </p>
+                    <div class="tech-stack">
+                        <span>Python</span>
+                        <span>Pandas</span>
+                        <span>Data Cleaning</span>
+                    </div>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Hazem-Hossam" target="_blank" class="btn btn-outline">View Repository</a>
+                </div>
+            </div>
+
         </div>
-
-        <!-- Project 2 -->
-        <div class="project-card">
-          <h3>2. Applied Data Analysis & Reporting — Codveda Internship</h3>
-          <div class="tools-list">
-            <span class="tool-pill">Python</span>
-            <span class="tool-pill">Microsoft Excel</span>
-            <span class="tool-pill">Exploratory Data Analysis</span>
-          </div>
-          <div class="project-preview">
-            <img src="codveda-charts.png" alt="Codveda Internship Data Analysis Charts" onerror="this.parentElement.style.display='none'" />
-          </div>
-          <ul>
-            <li><strong>Business Problem:</strong> Transform raw, multi-variable datasets into structured analytical summaries and visual reports during a remote Data Analysis internship.</li>
-            <li><strong>Methodology:</strong> Handled missing values and outliers, performed statistical profiling, and created clear visual charts to highlight correlations and anomalies.</li>
-            <li><strong>Key Impact:</strong> Delivered reproducible cleaning pipelines and executive-ready visual summaries across assigned analytical tasks.</li>
-          </ul>
-          <div class="project-links">
-            <a href="https://github.com/Hazem-Hossam/codveda-data-analysis" target="_blank">View Repository on GitHub →</a>
-          </div>
-        </div>
-
-        <!-- Project 3 -->
-        <div class="project-card">
-          <h3>3. Customer Churn & Revenue Retention SQL + Excel Analysis</h3>
-          <div class="tools-list">
-            <span class="tool-pill">SQL</span>
-            <span class="tool-pill">Microsoft Excel</span>
-            <span class="tool-pill">KPI Tracking</span>
-          </div>
-          <div class="project-preview">
-            <img src="churn-kpi.png" alt="Customer Churn KPI Dashboard Preview" onerror="this.parentElement.style.display='none'" />
-          </div>
-          <ul>
-            <li><strong>Business Problem:</strong> Understand why customer churn increases across specific tenure brackets and contract types.</li>
-            <li><strong>Methodology:</strong> Queried customer subscription tables using SQL (CTEs and window functions) and built dynamic pivot reports and KPI scorecards in Excel.</li>
-            <li><strong>Key Impact:</strong> Pinpointed high-risk customer segments within the first 90 days and quantified potential revenue saved through targeted retention offers.</li>
-          </ul>
-          <div class="project-links">
-            <a href="https://github.com/Hazem-Hossam/customer-churn-analysis" target="_blank">View Repository on GitHub →</a>
-          </div>
-        </div>
-
-      </div>
     </section>
 
     <footer>
-      <span>© 2026 Hazem Hossam Ebeid</span>
-      <div>
-        <a href="https://github.com/Hazem-Hossam" target="_blank">GitHub</a> •
-        <a href="https://www.linkedin.com/in/Hazem-Hossam-da" target="_blank">LinkedIn</a>
-      </div>
+        <div class="container">
+            <p>&copy; 2026 Hazem Hossam Ebeid. Built with HTML &amp; CSS, hosted on Vercel.</p>
+        </div>
     </footer>
-  </div>
+
 </body>
 </html>
