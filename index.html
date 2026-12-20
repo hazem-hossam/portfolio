@@ -1,10 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hazem Hossam Ebeid | Junior Data Analyst Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --border: #334155;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-primary); line-height: 1.6; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+        header { padding: 80px 0 60px; text-align: center; border-bottom: 1px solid var(--border); }
+        header h1 { font-size: 2.8rem; font-weight: 700; margin-bottom: 12px; }
+        header h2 { font-size: 1.3rem; color: var(--accent); font-weight: 600; margin-bottom: 20px; }
+        header p { max-width: 680px; margin: 0 auto 30px; color: var(--text-secondary); font-size: 1.05rem; }
+        .social-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+        .btn { display: inline-block; padding: 10px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: 0.2s ease; cursor: pointer; border: none; }
+        .btn-primary { background-color: var(--accent); color: #0f172a; }
+        .btn-primary:hover { background-color: var(--accent-hover); color: #fff; }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-primary); }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+        section { padding: 60px 0; }
+        .section-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 32px; }
+        .section-title { font-size: 1.8rem; border-left: 4px solid var(--accent); padding-left: 14px; }
+        .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+        .filter-btn { padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); background-color: var(--card-bg); color: var(--text-secondary); font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+        .filter-btn:hover, .filter-btn.active { color: var(--accent); border-color: var(--accent); background-color: rgba(56, 189, 248, 0.16); }
+        .skills-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+        .skill-tag { background-color: var(--card-bg); border: 1px solid var(--border); padding: 8px 18px; border-radius: 20px; font-size: 0.95rem; font-weight: 600; color: var(--accent); }
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+        .project-card { background-color: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s ease, border-color 0.2s ease; }
+        .project-card.hidden { display: none; }
+        .project-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+        .project-img { width: 100%; height: 190px; object-fit: cover; border-radius: 8px; margin-bottom: 16px; border: 1px solid var(--border); cursor: zoom-in; }
+        .project-badge { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #0f172a; background-color: var(--accent); padding: 3px 10px; border-radius: 12px; margin-bottom: 14px; width: fit-content; }
+        .project-card h3 { font-size: 1.3rem; margin-bottom: 12px; }
+        .project-card p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 20px; }
+        .tech-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+        .tech-stack span { background-color: rgba(56, 189, 248, 0.1); color: var(--accent); padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; }
+        .project-links { display: flex; gap: 12px; flex-wrap: wrap; }
+        .lightbox { display: none; position: fixed; z-index: 1000; inset: 0; background-color: rgba(2, 6, 23, 0.92); align-items: center; justify-content: center; padding: 24px; }
+        .lightbox.active { display: flex; }
+        .lightbox-content { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 90%; }
+        .lightbox img { max-width: 95%; max-height: 82vh; border-radius: 10px; border: 1px solid var(--border); }
+        .lightbox-caption { display: flex; gap: 16px; align-items: center; color: var(--text-primary); font-size: 0.95rem; background-color: var(--card-bg); border: 1px solid var(--border); padding: 8px 16px; border-radius: 999px; }
+        .lightbox-nav { position: fixed; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border); background-color: var(--card-bg); color: var(--text-primary); font-size: 2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .lightbox-nav:hover { border-color: var(--accent); color: var(--accent); }
+        .lightbox-prev { left: 20px; }
+        .lightbox-next { right: 20px; }
+        .lightbox-close { position: absolute; top: 20px; right: 28px; font-size: 2.2rem; color: #f8fafc; background: transparent; border: none; cursor: pointer; }
+        footer { text-align: center; padding: 40px 0; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Hazem Hossam Ebeid</h1>
+            <h2>Junior Data Analyst | Computer Science (Information Systems)</h2>
+            <p>Computer Science graduate majoring in Information Systems from October 6 University. Passionate about transforming raw datasets into actionable business insights using Excel, SQL, Python, and Power BI.</p>
+            <div class="social-links">
+                <a href="https://github.com/Hazem-Hossam" target="_blank" class="btn btn-primary">GitHub Profile</a>
+                <a href="https://www.linkedin.com/in/hazem--hossam" target="_blank" class="btn btn-outline">LinkedIn</a>
+            </div>
+        </div>
+    </header>
+    <section class="container">
+        <h2 class="section-title" style="margin-bottom: 32px;">Technical Skills</h2>
+        <div class="skills-grid">
+            <span class="skill-tag">Microsoft Excel (Pivot Tables, Power Query, Dashboards)</span>
+            <span class="skill-tag">SQL (Data Querying &amp; Aggregation)</span>
+            <span class="skill-tag">Python (Pandas, NumPy, Data Cleaning)</span>
+            <span class="skill-tag">Power BI (DAX, Data Modeling)</span>
+            <span class="skill-tag">Git &amp; GitHub</span>
+        </div>
+    </section>
+    <section class="container">
+        <div class="section-header">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="filter-bar">
+                <button type="button" class="filter-btn active" data-filter="all">All (4)</button>
+                <button type="button" class="filter-btn" data-filter="ecommerce">E-Commerce Sales</button>
+                <button type="button" class="filter-btn" data-filter="credit-card">Credit Card Churn</button>
+                <button type="button" class="filter-btn" data-filter="sales-revenue">Sales Revenue</button>
+                <button type="button" class="filter-btn" data-filter="olist">Olist Retail</button>
+            </div>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card" data-project="ecommerce">
+                <div>
+                    <span class="project-badge">Featured Dashboard</span>
+                    <img src="https://raw.githubusercontent.com/Hazem-Hossam/ecommerce-sales-performance-analysis/main/dashboard_preview.png" alt="E-Commerce Sales & Performance Dashboard" class="project-img" onclick="openLightbox(this.src, this.alt)">
+                    <h3>E-Commerce Sales &amp; Performance Analysis</h3>
+                    <p>Analyzed 600 orders ($3.45M revenue and $839.69K profit at a 24.3% margin, 4.02 avg shipping days) and found discounts above 40% turn margins negative (-1.2%).</p>
+                    <div class="tech-stack"><span>Python</span><span>SQL</span><span>Power BI</span><span>Sales Analytics</span></div>
+                </div>
+                <div class="project-links">
+                    <button type="button" class="btn btn-outline" onclick="openLightbox('https://raw.githubusercontent.com/Hazem-Hossam/ecommerce-sales-performance-analysis/main/dashboard_preview.png', 'E-Commerce Sales & Performance Dashboard')">Preview Dashboard</button>
+                    <a href="https://github.com/Hazem-Hossam/ecommerce-sales-performance-analysis" target="_blank" class="btn btn-primary">View on GitHub</a>
+                </div>
+            </div>
+            <div class="project-card" data-project="credit-card">
+                <div>
+                    <span class="project-badge">Featured Dashboard</span>
+                    <img src="https://raw.githubusercontent.com/Hazem-Hossam/bank-churn-dashboard/main/BankChurners_dash.jpeg" alt="Bank Churn & Retention Executive Dashboard" class="project-img" onclick="openLightbox(this.src, this.alt)">
+                    <h3>Credit Card Customer Churn &amp; Retention Analytics</h3>
+                    <p>Analyzed 10,127 credit card customers (16.07% overall churn rate) and identified a 32.5% churn rate in the 0-5% utilization tier.</p>
+                    <div class="tech-stack"><span>Python</span><span>Pandas</span><span>Power BI</span><span>Churn Analysis</span></div>
+                </div>
+                <div class="project-links">
+                    <button type="button" class="btn btn-outline" onclick="openLightbox('https://raw.githubusercontent.com/Hazem-Hossam/bank-churn-dashboard/main/BankChurners_dash.jpeg', 'Bank Churn & Retention Executive Dashboard')">Preview Dashboard</button>
+                    <a href="https://github.com/Hazem-Hossam/bank-churn-dashboard" target="_blank" class="btn btn-primary">View on GitHub</a>
+                </div>
+            </div>
+            <div class="project-card" data-project="sales-revenue">
+                <div>
+                    <span class="project-badge">Excel Dashboard</span>
+                    <img src="https://raw.githubusercontent.com/hazem-hossam/hazem-hossam-sales-revenue-performance-analysis/main/sales_dashboard_preview.png" alt="Sales Revenue Performance Dashboard" class="project-img" onclick="openLightbox(this.src, this.alt)">
+                    <h3>Sales Revenue Performance Analysis</h3>
+                    <p>Interactive Excel dashboard analyzing monthly revenue trends, product category performance, regional sales distribution, and key business KPIs.</p>
+                    <div class="tech-stack"><span>Microsoft Excel</span><span>Pivot Tables</span><span>KPI Reporting</span><span>Data Visualization</span></div>
+                </div>
+                <div class="project-links">
+                    <button type="button" class="btn btn-outline" onclick="openLightbox('https://raw.githubusercontent.com/hazem-hossam/hazem-hossam-sales-revenue-performance-analysis/main/sales_dashboard_preview.png', 'Sales Revenue Performance Dashboard')">Preview Dashboard</button>
+                    <a href="https://github.com/hazem-hossam/hazem-hossam-sales-revenue-performance-analysis" target="_blank" class="btn btn-primary">View on GitHub</a>
+                </div>
+            </div>
+            <div class="project-card" data-project="olist">
+                <div>
+                    <span class="project-badge">New Project</span>
+                    <img src="https://raw.githubusercontent.com/hazem-hossam/olist-retail-sales-customer-insights/main/dashboard_v2_page1_executive.png" alt="Olist Retail Sales & Customer Insights Dashboard" class="project-img" onclick="openLightbox(this.src, this.alt)">
+                    <h3>Olist Retail Sales &amp; Customer Insights</h3>
+                    <p>Analyzed 99,091 orders (R$ 15.79M GMV, R$ 159 AOV, 4.09/5 rating, 8.1% late delivery) on Olist's dataset with SQL KPI queries and a 5K sample.</p>
+                    <div class="tech-stack"><span>Python</span><span>SQL</span><span>Star Schema</span><span>BI Dashboards</span></div>
+                </div>
+                <div class="project-links">
+                    <button type="button" class="btn btn-outline" onclick="openLightbox('https://raw.githubusercontent.com/hazem-hossam/olist-retail-sales-customer-insights/main/dashboard_v2_page1_executive.png', 'Olist Retail Sales & Customer Insights Dashboard')">Preview Dashboard</button>
+                    <a href="https://github.com/hazem-hossam/olist-retail-sales-customer-insights" target="_blank" class="btn btn-primary">View on GitHub</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+        <button type="button" class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close preview">&times;</button>
+        <button type="button" class="lightbox-nav lightbox-prev" onclick="stepLightbox(-1, event)" aria-label="Previous dashboard">&#8249;</button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="">
+            <div class="lightbox-caption">
+                <span id="lightbox-title"></span>
+                <span id="lightbox-counter"></span>
+            </div>
+        </div>
+        <button type="button" class="lightbox-nav lightbox-next" onclick="stepLightbox(1, event)" aria-label="Next dashboard">&#8250;</button>
+    </div>
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Hazem Hossam Ebeid. Built with HTML &amp; CSS, hosted on Vercel.</p>
+        </div>
+    </footer>
+    <script>
+        const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
+        const projectCards = Array.from(document.querySelectorAll('.project-card'));
+        filterButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
+                projectCards.forEach((card) => {
+                    const match = filter === 'all' || card.dataset.project === filter;
+                    card.classList.toggle('hidden', !match);
+                });
+            });
+        });
         const galleryItems = projectCards.map((card) => {
             const img = card.querySelector('.project-img');
             const title = card.querySelector('h3').textContent.trim();
             return { src: img.src, alt: title };
         });
         let lightboxIndex = 0;
-
         function renderLightbox() {
             const item = galleryItems[lightboxIndex];
             const img = document.getElementById('lightbox-img');
@@ -13,27 +192,23 @@
             document.getElementById('lightbox-title').textContent = item.alt;
             document.getElementById('lightbox-counter').textContent = `${lightboxIndex + 1} / ${galleryItems.length}`;
         }
-
         function openLightbox(src, alt) {
             const foundIndex = galleryItems.findIndex((item) => item.src === src);
             lightboxIndex = foundIndex >= 0 ? foundIndex : 0;
             renderLightbox();
             document.getElementById('lightbox').classList.add('active');
         }
-
         function stepLightbox(direction, event) {
             if (event) event.stopPropagation();
             lightboxIndex = (lightboxIndex + direction + galleryItems.length) % galleryItems.length;
             renderLightbox();
         }
-
         function closeLightbox(event) {
             const lightbox = document.getElementById('lightbox');
             if (event.target === lightbox || event.target.classList.contains('lightbox-close')) {
                 lightbox.classList.remove('active');
             }
         }
-
         document.addEventListener('keydown', function(event) {
             const lightbox = document.getElementById('lightbox');
             if (!lightbox.classList.contains('active')) return;
@@ -41,3 +216,6 @@
             if (event.key === 'ArrowRight') stepLightbox(1);
             if (event.key === 'ArrowLeft') stepLightbox(-1);
         });
+    </script>
+</body>
+</html>
