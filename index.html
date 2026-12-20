@@ -125,6 +125,9 @@
             justify-content: space-between;
             transition: transform 0.2s ease, border-color 0.2s ease;
         }
+        .project-card.featured-wide {
+            grid-column: 1 / -1;
+        }
         .project-card:hover {
             transform: translateY(-4px);
             border-color: var(--accent);
@@ -139,8 +142,49 @@
             cursor: zoom-in;
             transition: opacity 0.2s ease;
         }
+        .project-img.dashboard-stage {
+            height: 430px;
+            object-fit: contain;
+            background-color: #0b1220;
+        }
         .project-img:hover {
-            opacity: 0.9;
+            opacity: 0.92;
+        }
+        .dashboard-switcher {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .dash-tab {
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background-color: #0f172a;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+        .dash-tab:hover {
+            color: var(--text-primary);
+            border-color: var(--accent);
+        }
+        .dash-tab.active {
+            background-color: rgba(56, 189, 248, 0.16);
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+        .dashboard-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
         }
         .project-badge {
             display: inline-block;
@@ -258,6 +302,54 @@
     <section class="container">
         <h2 class="section-title">Featured Projects</h2>
         <div class="projects-grid">
+
+            <!-- New Featured Project: Olist Retail Sales & Customer Insights with 4-Dashboard Switcher -->
+            <div class="project-card featured-wide">
+                <div>
+                    <span class="project-badge">Latest Project • Multi-Dashboard</span>
+                    <h3>Olist Retail Sales &amp; Customer Insights</h3>
+                    <p>
+                        Analyzed 99,091 orders (R$ 15.79M GMV, R$ 159 AOV, 4.09/5 avg rating, 8.1% late delivery rate) across Olist's
+                        Brazilian E-Commerce dataset. Engineered SLA flags, prevented payment double-counting, wrote SQL KPI queries,
+                        and published a cleaned 5K sample (<code>olist_retail_sample_5k.csv</code>) on GitHub.
+                    </p>
+
+                    <div class="dashboard-switcher" role="tablist" aria-label="Switch between 4 Olist dashboards">
+                        <button type="button" class="dash-tab active" data-dash="0">1. Executive Sales &amp; Ops (v2)</button>
+                        <button type="button" class="dash-tab" data-dash="1">2. Payments &amp; Delivery Deep Dive (v2)</button>
+                        <button type="button" class="dash-tab" data-dash="2">3. Sales &amp; Ops Overview (v1)</button>
+                        <button type="button" class="dash-tab" data-dash="3">4. Customers &amp; Payments (v1)</button>
+                    </div>
+
+                    <img
+                        id="olist-dash-img"
+                        src="https://raw.githubusercontent.com/hazem-hossam/olist-retail-sales-customer-insights/main/dashboard_v2_page1_executive.png"
+                        alt="Olist Executive Sales & Operations Dashboard (v2)"
+                        class="project-img dashboard-stage"
+                        onclick="openLightbox(this.src, this.alt)"
+                    >
+
+                    <div class="dashboard-meta">
+                        <span id="olist-dash-caption">Executive v2 — Order-level GMV, 3M rolling trend, top categories, SP concentration &amp; SLA impact.</span>
+                        <div style="display:flex; gap:8px;">
+                            <button type="button" class="btn btn-outline" id="olist-prev-btn">Prev</button>
+                            <button type="button" class="btn btn-outline" id="olist-next-btn">Next</button>
+                        </div>
+                    </div>
+
+                    <div class="tech-stack">
+                        <span>Python</span>
+                        <span>SQL</span>
+                        <span>Star Schema</span>
+                        <span>Data Cleaning</span>
+                        <span>BI Dashboards</span>
+                    </div>
+                </div>
+                <div class="project-links">
+                    <button type="button" class="btn btn-outline" onclick="openLightbox(document.getElementById('olist-dash-img').src, document.getElementById('olist-dash-img').alt)">Preview Dashboard</button>
+                    <a href="https://github.com/hazem-hossam/olist-retail-sales-customer-insights" target="_blank" class="btn btn-primary">View on GitHub</a>
+                </div>
+            </div>
 
             <!-- Featured Project: E-Commerce Sales & Performance Analysis -->
             <div class="project-card">
@@ -382,6 +474,50 @@
     </footer>
 
     <script>
+        const OLIST_BASE = "https://raw.githubusercontent.com/hazem-hossam/olist-retail-sales-customer-insights/main/";
+        const olistDashboards = [
+            {
+                file: "dashboard_v2_page1_executive.png",
+                alt: "Olist Executive Sales & Operations Dashboard (v2)",
+                caption: "Executive v2 — Order-level GMV, 3M rolling trend, top categories, SP concentration & SLA impact."
+            },
+            {
+                file: "dashboard_v2_page2_deepdive.png",
+                alt: "Olist Payment Mix & Delivery Time Deep Dive (v2)",
+                caption: "Deep Dive v2 — Credit card share (78.3%) and review score drop after 25+ delivery days."
+            },
+            {
+                file: "images/dashboard_page1_sales_ops.png",
+                alt: "Olist Sales & Operations Overview (v1)",
+                caption: "Sales & Ops v1 — Initial executive layout with monthly GMV, categories, states & SLA bars."
+            },
+            {
+                file: "images/dashboard_page2_customers_payments.png",
+                alt: "Olist Customers & Payments Insights (v1)",
+                caption: "Customers & Payments v1 — Payment method donut and credit card installment distribution."
+            }
+        ];
+
+        let olistIndex = 0;
+        const olistTabs = Array.from(document.querySelectorAll(".dash-tab"));
+        const olistImg = document.getElementById("olist-dash-img");
+        const olistCaption = document.getElementById("olist-dash-caption");
+
+        function setOlistDashboard(index) {
+            olistIndex = (index + olistDashboards.length) % olistDashboards.length;
+            const current = olistDashboards[olistIndex];
+            olistImg.src = OLIST_BASE + current.file;
+            olistImg.alt = current.alt;
+            olistCaption.textContent = current.caption;
+            olistTabs.forEach((tab, i) => tab.classList.toggle("active", i === olistIndex));
+        }
+
+        olistTabs.forEach((tab) => {
+            tab.addEventListener("click", () => setOlistDashboard(Number(tab.dataset.dash)));
+        });
+        document.getElementById("olist-prev-btn").addEventListener("click", () => setOlistDashboard(olistIndex - 1));
+        document.getElementById("olist-next-btn").addEventListener("click", () => setOlistDashboard(olistIndex + 1));
+
         function openLightbox(src, alt) {
             const lightbox = document.getElementById('lightbox');
             const img = document.getElementById('lightbox-img');
