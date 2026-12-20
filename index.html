@@ -90,11 +90,44 @@
         section {
             padding: 60px 0;
         }
+        .section-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 32px;
+        }
         .section-title {
             font-size: 1.8rem;
-            margin-bottom: 32px;
+            margin-bottom: 0;
             border-left: 4px solid var(--accent);
             padding-left: 14px;
+        }
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .filter-btn {
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background-color: var(--card-bg);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+        .filter-btn:hover {
+            color: var(--text-primary);
+            border-color: var(--accent);
+        }
+        .filter-btn.active {
+            background-color: rgba(56, 189, 248, 0.16);
+            color: var(--accent);
+            border-color: var(--accent);
         }
         .skills-grid {
             display: flex;
@@ -125,8 +158,8 @@
             justify-content: space-between;
             transition: transform 0.2s ease, border-color 0.2s ease;
         }
-        .project-card.featured-wide {
-            grid-column: 1 / -1;
+        .project-card.hidden {
+            display: none;
         }
         .project-card:hover {
             transform: translateY(-4px);
@@ -142,49 +175,8 @@
             cursor: zoom-in;
             transition: opacity 0.2s ease;
         }
-        .project-img.dashboard-stage {
-            height: 430px;
-            object-fit: contain;
-            background-color: #0b1220;
-        }
         .project-img:hover {
-            opacity: 0.92;
-        }
-        .dashboard-switcher {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-        .dash-tab {
-            padding: 7px 14px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background-color: #0f172a;
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s ease;
-        }
-        .dash-tab:hover {
-            color: var(--text-primary);
-            border-color: var(--accent);
-        }
-        .dash-tab.active {
-            background-color: rgba(56, 189, 248, 0.16);
-            color: var(--accent);
-            border-color: var(--accent);
-        }
-        .dashboard-meta {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 18px;
-            font-size: 0.88rem;
-            color: var(--text-secondary);
+            opacity: 0.9;
         }
         .project-badge {
             display: inline-block;
@@ -227,7 +219,6 @@
             gap: 12px;
             flex-wrap: wrap;
         }
-        /* Lightbox Modal */
         .lightbox {
             display: none;
             position: fixed;
@@ -278,7 +269,7 @@
             <h1>Hazem Hossam Ebeid</h1>
             <h2>Junior Data Analyst | Computer Science (Information Systems)</h2>
             <p>
-                Computer Science graduate majoring in Information Systems from October 6 University. 
+                Computer Science graduate majoring in Information Systems from October 6 University.
                 Passionate about transforming raw datasets into actionable business insights using Excel, SQL, Python, and Power BI.
             </p>
             <div class="social-links">
@@ -289,7 +280,7 @@
     </header>
 
     <section class="container">
-        <h2 class="section-title">Technical Skills</h2>
+        <h2 class="section-title" style="margin-bottom: 32px;">Technical Skills</h2>
         <div class="skills-grid">
             <span class="skill-tag">Microsoft Excel (Pivot Tables, Power Query, Dashboards)</span>
             <span class="skill-tag">SQL (Data Querying &amp; Aggregation)</span>
@@ -300,59 +291,21 @@
     </section>
 
     <section class="container">
-        <h2 class="section-title">Featured Projects</h2>
+        <div class="section-header">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="filter-bar" role="tablist" aria-label="Filter projects">
+                <button type="button" class="filter-btn active" data-filter="all">All (4)</button>
+                <button type="button" class="filter-btn" data-filter="ecommerce">E-Commerce Sales</button>
+                <button type="button" class="filter-btn" data-filter="credit-card">Credit Card Churn</button>
+                <button type="button" class="filter-btn" data-filter="sales-revenue">Sales Revenue</button>
+                <button type="button" class="filter-btn" data-filter="olist">Olist Retail</button>
+            </div>
+        </div>
+
         <div class="projects-grid">
 
-            <!-- New Featured Project: Olist Retail Sales & Customer Insights with 4-Dashboard Switcher -->
-            <div class="project-card featured-wide">
-                <div>
-                    <span class="project-badge">Latest Project • Multi-Dashboard</span>
-                    <h3>Olist Retail Sales &amp; Customer Insights</h3>
-                    <p>
-                        Analyzed 99,091 orders (R$ 15.79M GMV, R$ 159 AOV, 4.09/5 avg rating, 8.1% late delivery rate) across Olist's
-                        Brazilian E-Commerce dataset. Engineered SLA flags, prevented payment double-counting, wrote SQL KPI queries,
-                        and published a cleaned 5K sample (<code>olist_retail_sample_5k.csv</code>) on GitHub.
-                    </p>
-
-                    <div class="dashboard-switcher" role="tablist" aria-label="Switch between 4 Olist dashboards">
-                        <button type="button" class="dash-tab active" data-dash="0">1. Executive Sales &amp; Ops (v2)</button>
-                        <button type="button" class="dash-tab" data-dash="1">2. Payments &amp; Delivery Deep Dive (v2)</button>
-                        <button type="button" class="dash-tab" data-dash="2">3. Sales &amp; Ops Overview (v1)</button>
-                        <button type="button" class="dash-tab" data-dash="3">4. Customers &amp; Payments (v1)</button>
-                    </div>
-
-                    <img
-                        id="olist-dash-img"
-                        src="https://raw.githubusercontent.com/hazem-hossam/olist-retail-sales-customer-insights/main/dashboard_v2_page1_executive.png"
-                        alt="Olist Executive Sales & Operations Dashboard (v2)"
-                        class="project-img dashboard-stage"
-                        onclick="openLightbox(this.src, this.alt)"
-                    >
-
-                    <div class="dashboard-meta">
-                        <span id="olist-dash-caption">Executive v2 — Order-level GMV, 3M rolling trend, top categories, SP concentration &amp; SLA impact.</span>
-                        <div style="display:flex; gap:8px;">
-                            <button type="button" class="btn btn-outline" id="olist-prev-btn">Prev</button>
-                            <button type="button" class="btn btn-outline" id="olist-next-btn">Next</button>
-                        </div>
-                    </div>
-
-                    <div class="tech-stack">
-                        <span>Python</span>
-                        <span>SQL</span>
-                        <span>Star Schema</span>
-                        <span>Data Cleaning</span>
-                        <span>BI Dashboards</span>
-                    </div>
-                </div>
-                <div class="project-links">
-                    <button type="button" class="btn btn-outline" onclick="openLightbox(document.getElementById('olist-dash-img').src, document.getElementById('olist-dash-img').alt)">Preview Dashboard</button>
-                    <a href="https://github.com/hazem-hossam/olist-retail-sales-customer-insights" target="_blank" class="btn btn-primary">View on GitHub</a>
-                </div>
-            </div>
-
-            <!-- Featured Project: E-Commerce Sales & Performance Analysis -->
-            <div class="project-card">
+            <!-- 1. E-Commerce Sales & Performance Analysis -->
+            <div class="project-card" data-project="ecommerce">
                 <div>
                     <span class="project-badge">Featured Dashboard</span>
                     <img src="https://raw.githubusercontent.com/Hazem-Hossam/ecommerce-sales-performance-analysis/main/dashboard_preview.png" alt="E-Commerce Sales & Performance Dashboard" class="project-img" onclick="openLightbox(this.src, this.alt)">
@@ -374,14 +327,14 @@
                 </div>
             </div>
 
-            <!-- Featured Project: Bank Churn & Retention Analytics -->
-            <div class="project-card">
+            <!-- 2. Bank Churn & Retention Analytics -->
+            <div class="project-card" data-project="credit-card">
                 <div>
                     <span class="project-badge">Featured Dashboard</span>
                     <img src="https://raw.githubusercontent.com/Hazem-Hossam/bank-churn-dashboard/main/BankChurners_dash.jpeg" alt="Bank Churn & Retention Executive Dashboard" class="project-img" onclick="openLightbox(this.src, this.alt)">
                     <h3>Credit Card Customer Churn &amp; Retention Analytics</h3>
                     <p>
-                        Analyzed 10,127 credit card customers (16.07% overall churn rate) and identified a 32.5% churn rate 
+                        Analyzed 10,127 credit card customers (16.07% overall churn rate) and identified a 32.5% churn rate
                         in the 0–5% utilization tier. Cleaned data in Python, styled a custom Power BI theme, and published all assets on GitHub.
                     </p>
                     <div class="tech-stack">
@@ -397,14 +350,14 @@
                 </div>
             </div>
 
-            <!-- Featured Project: Sales Revenue Performance -->
-            <div class="project-card">
+            <!-- 3. Sales Revenue Performance -->
+            <div class="project-card" data-project="sales-revenue">
                 <div>
                     <span class="project-badge">Excel Dashboard</span>
                     <img src="https://raw.githubusercontent.com/hazem-hossam/hazem-hossam-sales-revenue-performance-analysis/main/sales_dashboard_preview.png" alt="Sales Revenue Performance Dashboard" class="project-img" onclick="openLightbox(this.src, this.alt)">
                     <h3>Sales Revenue Performance Analysis</h3>
                     <p>
-                        Interactive Excel dashboard analyzing monthly revenue trends, product category performance, 
+                        Interactive Excel dashboard analyzing monthly revenue trends, product category performance,
                         regional sales distribution, and key business KPIs to support data-driven decision-making.
                     </p>
                     <div class="tech-stack">
@@ -420,41 +373,26 @@
                 </div>
             </div>
 
-            <!-- Sample Project 2: SQL & Power BI -->
-            <div class="project-card">
+            <!-- 4. Olist Retail Sales & Customer Insights -->
+            <div class="project-card" data-project="olist">
                 <div>
-                    <h3>Retail Sales &amp; Customer Insights</h3>
+                    <span class="project-badge">New Project</span>
+                    <img src="https://raw.githubusercontent.com/hazem-hossam/olist-retail-sales-customer-insights/main/dashboard_v2_page1_executive.png" alt="Olist Retail Sales & Customer Insights Dashboard" class="project-img" onclick="openLightbox(this.src, this.alt)">
+                    <h3>Olist Retail Sales &amp; Customer Insights</h3>
                     <p>
-                        End-to-end exploratory data analysis querying transactional retail records in SQL and building 
-                        an interactive Power BI executive report tracking customer retention and profit margins.
-                    </p>
-                    <div class="tech-stack">
-                        <span>SQL</span>
-                        <span>Power BI</span>
-                        <span>DAX</span>
-                    </div>
-                </div>
-                <div class="project-links">
-                    <a href="https://github.com/Hazem-Hossam" target="_blank" class="btn btn-outline">View Repository</a>
-                </div>
-            </div>
-
-            <!-- Sample Project 3: Python Data Cleaning -->
-            <div class="project-card">
-                <div>
-                    <h3>Exploratory Data Analysis &amp; Cleaning</h3>
-                    <p>
-                        Automated data cleaning, missing-value imputation, and statistical trend analysis on real-world 
-                        datasets using Python (Pandas) to prepare clean, structured data for reporting.
+                        Analyzed 99,091 orders (R$ 15.79M GMV, R$ 159 AOV, 4.09/5 rating, 8.1% late delivery) on Olist's dataset.
+                        Engineered SLA flags, wrote SQL KPI queries, and published a cleaned 5K sample on GitHub.
                     </p>
                     <div class="tech-stack">
                         <span>Python</span>
-                        <span>Pandas</span>
-                        <span>Data Cleaning</span>
+                        <span>SQL</span>
+                        <span>Star Schema</span>
+                        <span>BI Dashboards</span>
                     </div>
                 </div>
                 <div class="project-links">
-                    <a href="https://github.com/Hazem-Hossam" target="_blank" class="btn btn-outline">View Repository</a>
+                    <button type="button" class="btn btn-outline" onclick="openLightbox('https://raw.githubusercontent.com/hazem-hossam/olist-retail-sales-customer-insights/main/dashboard_v2_page1_executive.png', 'Olist Retail Sales & Customer Insights Dashboard')">Preview Dashboard</button>
+                    <a href="https://github.com/hazem-hossam/olist-retail-sales-customer-insights" target="_blank" class="btn btn-primary">View on GitHub</a>
                 </div>
             </div>
 
@@ -474,49 +412,20 @@
     </footer>
 
     <script>
-        const OLIST_BASE = "https://raw.githubusercontent.com/hazem-hossam/olist-retail-sales-customer-insights/main/";
-        const olistDashboards = [
-            {
-                file: "dashboard_v2_page1_executive.png",
-                alt: "Olist Executive Sales & Operations Dashboard (v2)",
-                caption: "Executive v2 — Order-level GMV, 3M rolling trend, top categories, SP concentration & SLA impact."
-            },
-            {
-                file: "dashboard_v2_page2_deepdive.png",
-                alt: "Olist Payment Mix & Delivery Time Deep Dive (v2)",
-                caption: "Deep Dive v2 — Credit card share (78.3%) and review score drop after 25+ delivery days."
-            },
-            {
-                file: "images/dashboard_page1_sales_ops.png",
-                alt: "Olist Sales & Operations Overview (v1)",
-                caption: "Sales & Ops v1 — Initial executive layout with monthly GMV, categories, states & SLA bars."
-            },
-            {
-                file: "images/dashboard_page2_customers_payments.png",
-                alt: "Olist Customers & Payments Insights (v1)",
-                caption: "Customers & Payments v1 — Payment method donut and credit card installment distribution."
-            }
-        ];
+        const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
+        const projectCards = Array.from(document.querySelectorAll('.project-card'));
 
-        let olistIndex = 0;
-        const olistTabs = Array.from(document.querySelectorAll(".dash-tab"));
-        const olistImg = document.getElementById("olist-dash-img");
-        const olistCaption = document.getElementById("olist-dash-caption");
+        filterButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
 
-        function setOlistDashboard(index) {
-            olistIndex = (index + olistDashboards.length) % olistDashboards.length;
-            const current = olistDashboards[olistIndex];
-            olistImg.src = OLIST_BASE + current.file;
-            olistImg.alt = current.alt;
-            olistCaption.textContent = current.caption;
-            olistTabs.forEach((tab, i) => tab.classList.toggle("active", i === olistIndex));
-        }
-
-        olistTabs.forEach((tab) => {
-            tab.addEventListener("click", () => setOlistDashboard(Number(tab.dataset.dash)));
+                projectCards.forEach((card) => {
+                    const match = filter === 'all' || card.dataset.project === filter;
+                    card.classList.toggle('hidden', !match);
+                });
+            });
         });
-        document.getElementById("olist-prev-btn").addEventListener("click", () => setOlistDashboard(olistIndex - 1));
-        document.getElementById("olist-next-btn").addEventListener("click", () => setOlistDashboard(olistIndex + 1));
 
         function openLightbox(src, alt) {
             const lightbox = document.getElementById('lightbox');
